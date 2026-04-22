@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Marketing Agency</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-button {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-button:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(168, 85, 247, 0.15);
+    }
+    .glass-nav {
+      background: rgba(2, 6, 23, 0.6);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* --- GLASS WIPE TRANSITION STYLES --- */
+    .glass-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      pointer-events: none;
+      background: rgba(2, 6, 23, 0.5);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glass-wipe-idle {
+      clip-path: circle(0px at var(--x) var(--y));
+      opacity: 0;
+      transition: none;
+    }
+    .glass-wipe-in {
+      clip-path: circle(150vmax at var(--x) var(--y));
+      opacity: 1;
+      transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    .glass-wipe-out {
+      clip-path: circle(150vmax at var(--x) var(--y));
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+    
+    @keyframes blob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .animate-blob { animation: blob 10s infinite alternate cubic-bezier(0.4, 0, 0.2, 1); }
+    .animation-delay-2000 { animation-delay: 2s; }
+
+    .typing-cursor {
+      border-right: 4px solid #a855f7;
+      padding-right: 6px;
+      animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink { 0%, 100% { border-color: transparent; } 50% { border-color: #a855f7; } }
+    
+    .shine-effect { position: relative; overflow: hidden; }
+    .shine-effect::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg); animation: shine 3s infinite;
+    }
+    @keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+    
+    @keyframes float-smooth { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(2deg); } }
+    .animate-float { animation: float-smooth 6s ease-in-out infinite; }
+
+    .text-gradient {
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-image: linear-gradient(to right, #a855f7, #3b82f6, #06b6d4);
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 50s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+
+    .reveal-item { transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .process-line-animate {
+      background: linear-gradient(90deg, transparent, #a855f7, #3b82f6, transparent);
+      background-size: 200% 100%;
+      animation: flow 3s linear infinite;
+    }
+    @keyframes flow { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* --- LIGHT MODE OVERRIDES --- */
+    .light-mode .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    }
+    .light-mode .glass-button {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      color: #0f172a;
+    }
+    .light-mode .glass-button:hover {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+    .light-mode .glass-nav {
+      background: rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .light-mode .text-slate-400 { color: #64748b; }
+    .light-mode .text-slate-300 { color: #475569; }
+    .light-mode .text-slate-200 { color: #334155; }
+    .light-mode .bg-white\/5 { background-color: rgba(0, 0, 0, 0.03); }
+    .light-mode .bg-white\/10 { background-color: rgba(0, 0, 0, 0.06); }
+    .light-mode .border-white\/10 { border-color: rgba(0, 0, 0, 0.05); }
+    .light-mode .border-white\/20 { border-color: rgba(0, 0, 0, 0.1); }
+    .light-mode .text-white { color: #0f172a; }
+    .light-mode .text-white\/40 { color: rgba(0, 0, 0, 0.4); }
+    .light-mode .text-white\/5 { color: rgba(0, 0, 0, 0.05); }
+    .light-mode .glass-wipe {
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .light-mode .bg-white.text-slate-950 {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .light-mode .bg-white.text-slate-950:hover {
+      background-color: #1e293b;
+    }
+    .light-mode .bg-black\/50 {
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+  </style>
+</head>
+
+<!-- Body starts with Dark Mode classes -->
+<body id="app-root" class="min-h-screen bg-slate-950 text-white font-sans overflow-x-hidden selection:bg-purple-500/30 transition-colors duration-500">
+  
+  <!-- --- PREMIUM "GLASS RIPPLE" TRANSITION OVERLAY --- -->
+  <div id="glass-wipe" class="glass-wipe glass-wipe-idle" style="--x: 0px; --y: 0px;">
+    <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/20 via-transparent to-blue-500/20 mix-blend-overlay"></div>
+    <div class="text-4xl md:text-7xl font-black text-white/5 tracking-[0.4em] uppercase blur-[1px] pointer-events-none">Lumina</div>
+  </div>
+
+  <!-- --- MOUSE SPOTLIGHT --- -->
+  <div id="mouse-spotlight" class="fixed pointer-events-none z-[99] w-[400px] h-[400px] rounded-full blur-[100px] opacity-20 bg-gradient-to-r from-purple-500 to-blue-500" style="left: -200px; top: -200px; transition: transform 0.1s ease-out;"></div>
+
+  <!-- --- BACKGROUND ORBS --- -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/30 blur-[120px] animate-blob"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/30 blur-[120px] animate-blob animation-delay-2000"></div>
+  </div>
+
+  <!-- --- HEADER --- -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5">
+    <div class="container mx-auto px-6 md:px-12 flex items-center justify-between relative z-50">
+      
+      <!-- Logo -->
+      <div class="flex items-center gap-2 cursor-pointer nav-link" data-target="home">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center font-bold text-white shadow-lg">L</div>
+        <span class="text-xl font-bold tracking-wide text-white">Lumina<span class="text-purple-400">.</span></span>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-2 p-1 rounded-full glass-panel bg-white/5">
+        <button class="nav-link glass-button px-5 py-2 rounded-full text-sm font-medium text-white" data-target="home">Trang chủ</button>
+        <button class="nav-link glass-button px-5 py-2 rounded-full text-sm font-medium text-slate-300 hover:text-white" data-target="services">Dịch vụ</button>
+        <button class="nav-link glass-button px-5 py-2 rounded-full text-sm font-medium text-slate-300 hover:text-white" data-target="process">Quy trình</button>
+        <button class="nav-link glass-button px-5 py-2 rounded-full text-sm font-medium text-slate-300 hover:text-white" data-target="contact">Báo giá</button>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden md:flex items-center gap-4">
+        <button id="theme-toggle-desktop" class="w-10 h-10 rounded-full glass-button flex items-center justify-center text-slate-300 hover:text-white transition-colors" aria-label="Toggle Theme">
+          <i data-lucide="sun" id="icon-sun-desktop" class="w-[18px] h-[18px]"></i>
+          <i data-lucide="moon" id="icon-moon-desktop" class="w-[18px] h-[18px] hidden"></i>
+        </button>
+        <button class="nav-link shine-effect glass-button px-6 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 text-white" data-target="contact">
+          Nhận tư vấn <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Nav Toggle -->
+      <div class="md:hidden flex items-center gap-2">
+        <button id="theme-toggle-mobile" class="w-10 h-10 rounded-full glass-button flex items-center justify-center text-slate-300 transition-colors">
+          <i data-lucide="sun" id="icon-sun-mobile" class="w-[18px] h-[18px]"></i>
+          <i data-lucide="moon" id="icon-moon-mobile" class="w-[18px] h-[18px] hidden"></i>
+        </button>
+        <button id="mobile-menu-btn" class="glass-button w-10 h-10 rounded-full flex items-center justify-center text-slate-300">
+          <i data-lucide="menu" id="icon-menu" class="w-[18px] h-[18px]"></i>
+          <i data-lucide="x" id="icon-x" class="w-[18px] h-[18px] hidden"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu-dropdown" class="absolute top-full left-0 w-full glass-nav p-6 flex flex-col gap-4 origin-top scale-y-0 opacity-0 transition-all duration-300 hidden md:hidden">
+      <button class="nav-link text-left text-lg font-medium text-slate-200 py-2 border-b border-white/5" data-target="home">Trang chủ</button>
+      <button class="nav-link text-left text-lg font-medium text-slate-200 py-2 border-b border-white/5" data-target="services">Dịch vụ</button>
+      <button class="nav-link text-left text-lg font-medium text-slate-200 py-2 border-b border-white/5" data-target="process">Quy trình</button>
+      <button class="nav-link text-left text-lg font-medium text-slate-200 py-2" data-target="contact">Liên hệ</button>
+    </div>
+  </header>
+
+  <!-- --- MAIN CONTENT --- -->
+  <main id="main-content" class="relative z-10 transition-all duration-700 ease-in-out origin-center scale-100 blur-0 opacity-100 brightness-100">
+    
+    <!-- --- HERO SECTION --- -->
+    <section id="home" class="min-h-screen flex flex-col justify-center pt-20 relative">
+      <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] opacity-20"></div>
+      
+      <div class="container mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-12 items-center relative z-10 mb-16">
+        <div class="flex flex-col items-start space-y-8">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs font-medium text-purple-300">
+            <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+            Digital Marketing Agency
+          </div>
+          <h1 class="text-5xl md:text-7xl font-bold leading-[1.1] min-h-[3.3em]">
+            Kiến tạo <br />
+            <span id="typing-text" class="text-gradient typing-cursor">Đột Phá</span> <br />
+            Thương hiệu.
+          </h1>
+          <div class="flex flex-wrap gap-4 pt-4">
+            <button class="nav-link shine-effect bg-white text-slate-950 px-8 py-4 rounded-full font-bold hover:bg-slate-200 transition-all transform hover:-translate-y-1 shadow-lg flex items-center gap-2" data-target="contact">
+              Bắt đầu ngay <i data-lucide="chevron-right" class="w-[18px] h-[18px]"></i>
+            </button>
+            <button class="nav-link glass-button px-8 py-4 rounded-full font-bold flex items-center gap-2 group text-slate-200" data-target="services">
+              Xem dự án <i data-lucide="arrow-up-right" class="w-[18px] h-[18px] transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative h-[400px] w-full hidden lg:block">
+          <div class="absolute top-0 right-0 w-64 glass-panel p-6 rounded-2xl animate-float z-20">
+            <div class="flex justify-between items-center mb-4 text-purple-400">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              <span class="text-green-400 text-sm font-bold">+124%</span>
+            </div>
+            <div class="space-y-2">
+              <div class="h-2 w-1/2 bg-white/10 rounded-full"></div>
+              <div class="h-2 w-3/4 bg-white/20 rounded-full"></div>
+            </div>
+            <p class="mt-4 text-sm text-slate-300 font-medium">Tăng trưởng doanh thu</p>
+          </div>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-tr from-purple-600 to-cyan-500 rounded-full blur-[80px] opacity-30 animate-blob"></div>
+        </div>
+      </div>
+
+      <!-- --- KOC MARQUEE --- -->
+      <div class="relative py-16 border-y border-white/5 bg-white/5 overflow-hidden">
+        <div class="animate-marquee" id="marquee-container">
+          <!-- Dynamically populated by JS to avoid repetition in HTML -->
+        </div>
+      </div>
+    </section>
+
+    <!-- --- PROCESS SECTION --- -->
+    <section id="process" class="py-24 relative">
+      <div class="container mx-auto px-6 md:px-12 text-center mb-20">
+        <h2 class="text-3xl md:text-5xl font-bold mb-6">Quy trình <span class="text-gradient">Triển khai</span></h2>
+      </div>
+      <div class="container mx-auto px-6 md:px-12 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <div class="reveal-item opacity-0 translate-y-12 glass-panel p-8 rounded-[2rem] flex flex-col relative overflow-hidden bg-gradient-to-br from-white/5 to-transparent">
+          <div class="mb-6 w-14 h-14 rounded-2xl glass-panel flex items-center justify-center text-orange-400">
+            <i data-lucide="clipboard-list" class="w-7 h-7"></i>
+          </div>
+          <div class="text-[10px] font-black text-white/40 mb-2">BƯỚC 1</div>
+          <h3 class="text-xl font-bold mb-4">Tiếp nhận & Tư vấn</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Tiếp nhận yêu cầu, tư vấn và khai thác các nội dung từ phía khách hàng. Tư vấn kế hoạch tổng quan phù hợp.</p>
+        </div>
+
+        <div class="reveal-item opacity-0 translate-y-12 glass-panel p-8 rounded-[2rem] flex flex-col relative overflow-hidden bg-gradient-to-br from-white/5 to-transparent">
+          <div class="mb-6 w-14 h-14 rounded-2xl glass-panel flex items-center justify-center text-blue-400">
+            <i data-lucide="file-text" class="w-7 h-7"></i>
+          </div>
+          <div class="text-[10px] font-black text-white/40 mb-2">BƯỚC 2</div>
+          <h3 class="text-xl font-bold mb-4">Kế hoạch & Ký kết</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Gửi bảng kế hoạch tổng quan và trình bày nội dung điều chỉnh. Chốt phương án và tiến hành ký hợp đồng.</p>
+        </div>
+
+        <div class="reveal-item opacity-0 translate-y-12 glass-panel p-8 rounded-[2rem] flex flex-col relative overflow-hidden bg-gradient-to-br from-white/5 to-transparent">
+          <div class="mb-6 w-14 h-14 rounded-2xl glass-panel flex items-center justify-center text-pink-400">
+            <i data-lucide="settings" class="w-7 h-7"></i>
+          </div>
+          <div class="text-[10px] font-black text-white/40 mb-2">BƯỚC 3</div>
+          <h3 class="text-xl font-bold mb-4">Triển khai & Tối ưu</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Tiến hành xử lý đầu việc theo timeline. Giám sát xuyên suốt, tối ưu và đo lường chuyển đổi thực tế.</p>
+        </div>
+
+        <div class="reveal-item opacity-0 translate-y-12 glass-panel p-8 rounded-[2rem] flex flex-col relative overflow-hidden bg-gradient-to-br from-white/5 to-transparent">
+          <div class="mb-6 w-14 h-14 rounded-2xl glass-panel flex items-center justify-center text-purple-400">
+            <i data-lucide="bar-chart" class="w-7 h-7"></i>
+          </div>
+          <div class="text-[10px] font-black text-white/40 mb-2">BƯỚC 4</div>
+          <h3 class="text-xl font-bold mb-4">Báo cáo & Nghiệm thu</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Báo cáo tiến độ hàng tuần. Nghiệm thu khi kết thúc, đánh giá chất lượng để chuẩn bị cho các giai đoạn tiếp.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- --- SERVICES --- -->
+    <section id="services" class="py-24 container mx-auto px-6 md:px-12">
+      <h2 class="text-3xl md:text-5xl font-bold mb-16 text-center">Dịch vụ <span class="text-gradient">Chuyên biệt</span></h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <div class="glass-panel p-10 rounded-[2.5rem] hover:bg-white/5 transition-all cursor-pointer group">
+          <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform text-purple-400">
+            <i data-lucide="bar-chart-3" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Performance Ads</h3>
+          <p class="text-slate-400 mb-8">Giải pháp tối ưu dựa trên số liệu thực tế.</p>
+          <div class="flex items-center gap-2 text-purple-400 font-bold text-sm">Tìm hiểu thêm <i data-lucide="chevron-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <div class="glass-panel p-10 rounded-[2.5rem] hover:bg-white/5 transition-all cursor-pointer group">
+          <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform text-purple-400">
+            <i data-lucide="pen-tool" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Content Strategy</h3>
+          <p class="text-slate-400 mb-8">Giải pháp tối ưu dựa trên số liệu thực tế.</p>
+          <div class="flex items-center gap-2 text-purple-400 font-bold text-sm">Tìm hiểu thêm <i data-lucide="chevron-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <div class="glass-panel p-10 rounded-[2.5rem] hover:bg-white/5 transition-all cursor-pointer group">
+          <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform text-purple-400">
+            <i data-lucide="monitor-smartphone" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Brand Design</h3>
+          <p class="text-slate-400 mb-8">Giải pháp tối ưu dựa trên số liệu thực tế.</p>
+          <div class="flex items-center gap-2 text-purple-400 font-bold text-sm">Tìm hiểu thêm <i data-lucide="chevron-right" class="w-4 h-4"></i></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- --- CONTACT --- -->
+    <section id="contact" class="py-24 container mx-auto px-6 md:px-12">
+      <div class="glass-panel rounded-[3rem] p-12 md:p-24 text-center">
+        <h2 class="text-4xl md:text-6xl font-black mb-8">Sẵn sàng để <span class="text-gradient">Bứt phá?</span></h2>
+        <button class="shine-effect bg-white text-slate-950 px-12 py-5 rounded-full font-black text-xl hover:scale-105 transition-transform">
+          Bắt đầu ngay bây giờ
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-12 border-t border-white/10 text-center text-slate-500 text-sm bg-black/50 relative z-10">
+    © 2026 Lumina Marketing Agency. Excellence in Digital.
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // --- STATE VARIABLES ---
+    let isDarkMode = true;
+    let isMobileMenuOpen = false;
+    let isTransitioning = false;
+
+    // --- DOM ELEMENTS ---
+    const appRoot = document.getElementById('app-root');
+    const mainHeader = document.getElementById('main-header');
+    const mainContent = document.getElementById('main-content');
+    const glassWipe = document.getElementById('glass-wipe');
+    const spotlight = document.getElementById('mouse-spotlight');
+    const typingTextEl = document.getElementById('typing-text');
+    
+    // Toggle buttons
+    const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuDropdown = document.getElementById('mobile-menu-dropdown');
+
+    // --- POPULATE KOC MARQUEE ---
+    const kocs = [
+      { name: "Thanh Trần", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400" },
+      { name: "Linh Ngọc Đàm", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" },
+      { name: "PewPew", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400" },
+      { name: "Misthy", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400" },
+      { name: "Quang Linh", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400" },
+      { name: "Hậu Hoàng", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=400" },
+      { name: "Độ Mixi", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400" },
+    ];
+    
+    const marqueeContainer = document.getElementById('marquee-container');
+    // Double the array for infinite loop effect
+    const marqueeData = [...kocs, ...kocs];
+    marqueeData.forEach(koc => {
+      const el = document.createElement('div');
+      el.className = 'mx-6 flex flex-col items-center gap-4 glass-panel p-3 rounded-3xl cursor-pointer hover:bg-white/10 transition-all group/item';
+      el.innerHTML = `
+        <div class="relative overflow-hidden w-40 h-40 rounded-2xl border border-white/20">
+          <img src="${koc.img}" alt="${koc.name}" class="w-full h-full object-cover group-hover/item:scale-110 transition-transform" />
+        </div>
+        <span class="text-sm font-bold text-slate-200">${koc.name}</span>
+      `;
+      marqueeContainer.appendChild(el);
+    });
+
+    // --- EVENT LISTENERS: SCROLL & MOUSE ---
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        mainHeader.classList.add('glass-nav', 'py-3');
+        mainHeader.classList.remove('bg-transparent', 'py-5');
+      } else {
+        mainHeader.classList.add('bg-transparent', 'py-5');
+        mainHeader.classList.remove('glass-nav', 'py-3');
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.left = (e.clientX - 200) + 'px';
+      spotlight.style.top = (e.clientY - 200) + 'px';
+    });
+
+    // --- THEME TOGGLE LOGIC ---
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      if (isDarkMode) {
+        appRoot.classList.remove('light-mode', 'bg-slate-50', 'text-slate-900');
+        appRoot.classList.add('bg-slate-950', 'text-white');
+        
+        document.getElementById('icon-sun-desktop').classList.remove('hidden');
+        document.getElementById('icon-moon-desktop').classList.add('hidden');
+        document.getElementById('icon-sun-mobile').classList.remove('hidden');
+        document.getElementById('icon-moon-mobile').classList.add('hidden');
+      } else {
+        appRoot.classList.add('light-mode', 'bg-slate-50', 'text-slate-900');
+        appRoot.classList.remove('bg-slate-950', 'text-white');
+
+        document.getElementById('icon-sun-desktop').classList.add('hidden');
+        document.getElementById('icon-moon-desktop').classList.remove('hidden');
+        document.getElementById('icon-sun-mobile').classList.add('hidden');
+        document.getElementById('icon-moon-mobile').classList.remove('hidden');
+      }
+    }
+
+    themeToggleDesktop.addEventListener('click', toggleTheme);
+    themeToggleMobile.addEventListener('click', toggleTheme);
+
+    // --- MOBILE MENU LOGIC ---
+    function toggleMobileMenu() {
+      isMobileMenuOpen = !isMobileMenuOpen;
+      
+      if (isMobileMenuOpen) {
+        document.getElementById('icon-menu').classList.add('hidden');
+        document.getElementById('icon-x').classList.remove('hidden');
+        mobileMenuDropdown.classList.remove('hidden');
+        // Small delay to allow display:block to apply before animating opacity/transform
+        setTimeout(() => {
+          mobileMenuDropdown.classList.remove('scale-y-0', 'opacity-0');
+          mobileMenuDropdown.classList.add('scale-y-100', 'opacity-100');
+        }, 10);
+      } else {
+        document.getElementById('icon-menu').classList.remove('hidden');
+        document.getElementById('icon-x').classList.add('hidden');
+        mobileMenuDropdown.classList.remove('scale-y-100', 'opacity-100');
+        mobileMenuDropdown.classList.add('scale-y-0', 'opacity-0');
+        setTimeout(() => {
+          mobileMenuDropdown.classList.add('hidden');
+        }, 300);
+      }
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // --- TYPING EFFECT ---
+    const typingWords = ["Đột Phá", "Sáng Tạo", "Doanh Thu", "Trải Nghiệm"];
+    let typingIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeEffect() {
+      const currentWord = typingWords[typingIndex];
+      
+      if (isDeleting) {
+        charIndex--;
+      } else {
+        charIndex++;
+      }
+
+      typingTextEl.textContent = currentWord.substring(0, charIndex);
+
+      let typingSpeed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        typingSpeed = 2000; // Pause at end of word
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        typingIndex = (typingIndex + 1) % typingWords.length;
+        typingSpeed = 500; // Pause before new word
+      }
+
+      setTimeout(typeEffect, typingSpeed);
+    }
+    // Start typing effect
+    setTimeout(typeEffect, 1000);
+
+    // --- SCROLL REVEAL ANIMATION (Intersection Observer) ---
+    const revealElements = document.querySelectorAll('.reveal-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-12');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // --- PREMIUM "GLASS RIPPLE" TRANSITION LOGIC ---
+    function scrollToSection(id, event) {
+      if (isMobileMenuOpen) toggleMobileMenu();
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      const clickX = event ? event.clientX : window.innerWidth / 2;
+      const clickY = event ? event.clientY : window.innerHeight / 2;
+
+      glassWipe.style.setProperty('--x', clickX + 'px');
+      glassWipe.style.setProperty('--y', clickY + 'px');
+
+      // Phase 1: In
+      glassWipe.classList.remove('glass-wipe-idle', 'glass-wipe-out');
+      glassWipe.classList.add('glass-wipe-in');
+      
+      mainContent.classList.remove('scale-100', 'blur-0', 'opacity-100', 'brightness-100');
+      mainContent.classList.add('scale-95', 'blur-xl', 'opacity-30', 'brightness-50');
+
+      setTimeout(() => {
+        // Scroll
+        const targetElement = document.getElementById(id);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'instant' });
+        }
+
+        // Phase 2: Out
+        glassWipe.classList.remove('glass-wipe-in');
+        glassWipe.classList.add('glass-wipe-out');
+
+        setTimeout(() => {
+          // Phase 3: Idle
+          glassWipe.classList.remove('glass-wipe-out');
+          glassWipe.classList.add('glass-wipe-idle');
+          
+          mainContent.classList.remove('scale-95', 'blur-xl', 'opacity-30', 'brightness-50');
+          mainContent.classList.add('scale-100', 'blur-0', 'opacity-100', 'brightness-100');
+          
+          isTransitioning = false;
+        }, 600); // fade out duration
+      }, 800); // circle expansion duration
+    }
+
+    // Attach click events to nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('data-target');
+        if(targetId) {
+           scrollToSection(targetId, e);
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>
